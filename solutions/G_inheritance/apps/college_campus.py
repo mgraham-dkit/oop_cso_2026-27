@@ -6,7 +6,7 @@ import random
 def create_person() -> Person:
     name = input("Enter name: ")
 
-    date_text = input("Enter date of birth (in format DD/MM/YY): ")
+    date_text = input("Enter date of birth (in format DD/MM/YYYY): ")
     date_format = "%d/%m/%Y"
     # Extract the day, month and year data from the string (using the specified format)
     # create a datetime object and convert it to a date object
@@ -16,7 +16,11 @@ def create_person() -> Person:
 
 
 def create_student() -> Student:
-    pass
+    temp_person = create_person()
+    course = input("Enter course name: ")
+    year = int(input("Enter course year: "))
+
+    return Student(temp_person.name, temp_person.dob, course, year)
 
 
 def display_people(people: list[Person]) -> None:
