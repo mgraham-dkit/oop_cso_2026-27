@@ -1,11 +1,18 @@
 from solutions.G_inheritance.entities.people import Person, Student
-from datetime import date
+from datetime import date, datetime
 import random
 
 
 def create_person() -> Person:
+    name = input("Enter name: ")
 
-    pass
+    date_text = input("Enter date of birth (in format DD/MM/YY): ")
+    date_format = "%d/%m/%Y"
+    # Extract the day, month and year data from the string (using the specified format)
+    # create a datetime object and convert it to a date object
+    dob = datetime.strptime(date_text, date_format).date()
+
+    return Person(name, dob)
 
 
 def create_student() -> Student:
