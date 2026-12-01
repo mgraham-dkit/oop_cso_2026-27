@@ -4,6 +4,7 @@ import random
 
 
 def create_person() -> Person:
+
     pass
 
 
@@ -19,13 +20,13 @@ def display_people(people: list[Person]) -> None:
         print(person)
 
 
-def count_students(people: list[Person]) -> int:
-    if not people:
+def count_students(people_list: list[Person]) -> int:
+    if not people_list:
         return 0
 
     student_count = 0
-    for person in people:
-        if isinstance(person, Student):
+    for p in people_list:
+        if isinstance(p, Student):
             student_count+=1
 
     return student_count
