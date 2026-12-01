@@ -61,10 +61,10 @@ if __name__ == "__main__":
 
         choice = input("Enter choice: ")
         match choice:
-            case 1:
+            case "1":
                 person = create_person()
                 people.append(person)
-            case 2:
+            case "2":
                 student = create_student()
                 people.append(student)
             case _:
