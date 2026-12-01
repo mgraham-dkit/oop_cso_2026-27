@@ -1,0 +1,70 @@
+from solutions.G_inheritance.entities.people import Person, Student
+from datetime import date
+import random
+
+
+def create_person() -> Person:
+    pass
+
+
+def create_student() -> Student:
+    pass
+
+
+def display_people(people: list[Person]) -> None:
+    if not people:
+        return
+
+    for person in people:
+        print(person)
+
+
+def count_students(people: list[Person]) -> int:
+    if not people:
+        return 0
+
+    student_count = 0
+    for person in people:
+        if isinstance(person, Student):
+            student_count+=1
+
+    return student_count
+
+
+def generate_default_list() -> list[Person]:
+    person1 = Person("Fred", date(2006, 7, 23))
+    person2 = Person("George", date(2006, 7, 23))
+    person3 = Person("Percy", date(2003, 4, 12))
+    student1 = Student("Ginny", date(2012, 5, 30), "DevOps", 1)
+    student2 = Student("Ron", date(2010, 9, 1), "Computing", 2)
+    student3 = Student("Charlie", date(1998, 3, 16), "Development Operations Engineering", 4)
+
+    return [person1, person2, person3, student1, student2]
+
+
+if __name__ == "__main__":
+    people = generate_default_list()
+
+    keep_running = True
+    while keep_running:
+        print("1) Create a Person")
+        print("2) Create a Student")
+        print("Any other key: Stop")
+
+        choice = input("Enter choice: ")
+        match choice:
+            case 1:
+                person = create_person()
+                people.append(person)
+            case 2:
+                student = create_student()
+                people.append(student)
+            case _:
+                print("Halting data entry")
+                keep_running = False
+
+    random.shuffle(people)
+
+    display_people(people)
+
+    print(f"The number of students stored is {count_students(people)}")
